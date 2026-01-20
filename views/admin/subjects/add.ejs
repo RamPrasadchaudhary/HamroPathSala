@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include("../../partials/head") %>
+    <title>Add Subject - <%= cls.name %></title>
+  </head>
+
+  <body class="bg-light">
+    <%- include("../../partials/header") %>
+    <%- include("../../partials/alerts") %>
+
+    <div class="container mt-5">
+      <div class="card shadow-sm rounded">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">➕ Add New Subject for <%= cls.name %></h4>
+        </div>
+        <div class="card-body">
+          <form action="/admin/classes/<%= cls._id %>/subjects/add" method="POST">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Subject Name</label>
+              <input
+                type="text"
+                name="name"
+                class="form-control"
+                placeholder="Enter subject name"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Description</label>
+              <textarea
+                name="description"
+                class="form-control"
+                rows="3"
+                placeholder="Short description (optional)"
+              ></textarea>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <a href="/admin/classes/<%= cls._id %>/subjects" class="btn btn-outline-secondary">← Back</a>
+              <button type="submit" class="btn btn-success">Save Subject</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <%- include("../../partials/footer") %>
+  </body>
+</html>
